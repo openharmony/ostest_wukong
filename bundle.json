@@ -12,9 +12,15 @@
     "subsystem": "ostest",
     "syscap": [
     ],
-    "features": [],
+    "features": [
+      "wukong_enable_ability_lite",
+      "wukong_enable_bundle_framework_lite",
+      "wukong_enable_ui_lite",
+      "wukong_enable_hilog_lite"
+    ],
     "adapted_system_type": [
-      "standard"
+      "standard",
+      "small"
     ],
     "rom": "100KB",
     "ram": "100KB",
@@ -28,25 +34,28 @@
         "common_event_service",
         "graphic_2d",
         "hidumper",
-        "hisysevent",
         "hilog",
+        "hisysevent",
+        "image_framework",
         "init",
         "input",
         "ipc",
-        "image_framework",
         "samgr",
         "c_utils",
+        "cJSON",
         "window_manager",
         "libpng"
       ]
     },
     "build": {
       "sub_component": [
-        "//test/ostest/wukong:wukong"
+        "//test/ostest/wukong:wukong",
+        "//test/ostest/wukong/wukong_lite:wukong_lite"
       ],
       "inner_kits": [],
       "test": [
-        "//test/ostest/wukong/test:unittest"
+        "//test/ostest/wukong/test:unittest",
+        "//test/ostest/wukong/wukong_lite/test:wukong_lite_ut"
       ]
     }
   }
