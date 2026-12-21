@@ -117,6 +117,7 @@ private:
     void AddAbilitiesFromBundle(const BundleInfo &info);
 #endif
     void EnsureDirExists(const std::string &dirStr);
+    int ReadPipeWithTimeout(int fd, std::string *output, int timeoutSec);
     std::vector<std::string> bundleList_;
     std::vector<std::string> abilityList_;
     std::vector<std::string> validBundleList_;

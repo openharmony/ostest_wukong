@@ -389,6 +389,39 @@ std::string WuKongUtil::GetCurrentTestDir()
     return curDir_;
 }
 
+int WuKongUtil::ReadPipeWithTimeout(int fd, std::string *output, int timeoutSec)
+{
+    char buf[256];
+    int waitSec = 0;
+    int result = 0;
+    bool done = false;
+    while (!done) {
+        fd_set fds;
+        FD_ZERO(&fds);
+        FD_SET(fd, &fds);
+        struct timeval tv = {EXECCMD_POLL_INTERVAL, 0};
+        int ret = select(fd + 1, &fds, nullptr, nullptr, &tv);
+        if (ret > 0) {
+            ssize_t n = read(fd, buf, sizeof(buf));
+            if (n > 0 && output != nullptr) {
+                output->append(buf, n);
+            }
+            if (n <= 0 && (n == 0 || errno != EINTR)) {
+                done = true;
+            }
+        } else if (ret == 0) {
+            waitSec += EXECCMD_POLL_INTERVAL;
+            if (waitSec >= timeoutSec) {
+                result = -1;
+                done = true;
+            }
+        } else if (errno != EINTR) {
+            done = true;
+        }
+    }
+    return result;
+}
+
 int WuKongUtil::ExecCmd(const std::string &cmd, std::string *output)
 {
     DEBUG_LOG_STR("Run %s", cmd.c_str());
@@ -398,41 +431,11 @@ int WuKongUtil::ExecCmd(const std::string &cmd, std::string *output)
         return -1;
     }
     int fd = fileno(fp);
-    char buf[256];
     if (output != nullptr) {
         output->clear();
     }
-
-    bool timedOut = false;
-    int waitSec = 0;
-    while (true) {
-        fd_set fds;
-        FD_ZERO(&fds);
-        FD_SET(fd, &fds);
-        struct timeval tv = {EXECCMD_POLL_INTERVAL, 0};
-        int ret = select(fd + 1, &fds, nullptr, nullptr, &tv);
-        if (ret > 0) {
-            ssize_t n = read(fd, buf, sizeof(buf));
-            if (n > 0) {
-                if (output != nullptr) {
-                    output->append(buf, n);
-                }
-            } else if (n == 0) {
-                break;
-            } else if (errno != EINTR) {
-                break;
-            }
-        } else if (ret == 0) {
-            waitSec += EXECCMD_POLL_INTERVAL;
-            if (waitSec >= EXECCMD_TIMEOUT_SECONDS) {
-                timedOut = true;
-                break;
-            }
-        } else if (errno != EINTR) {
-            break;
-        }
-    }
-    if (timedOut) {
+    int ret = ReadPipeWithTimeout(fd, output, EXECCMD_TIMEOUT_SECONDS);
+    if (ret == -1) {
         ERROR_LOG_STR("ExecCmd timeout (%ds), cmd: %s", EXECCMD_TIMEOUT_SECONDS, cmd.c_str());
         fclose(fp);
         return -1;
