@@ -13,17 +13,16 @@
 
 import("//build/ohos.gni")
 
-ability_runtime_root = "//foundation/ability/ability_runtime"
-
 config("wukong_common_config") {
   cflags = [ "-D__OHOS__", "-Os", "-fno-rtti", "-fdata-sections", "-ffunction-sections", "-flto" ]   
   cflags_cc = [ "-fexceptions" ]
 }
 
+if (is_standard_system) {
+ability_runtime_root = "//foundation/ability/ability_runtime"
 accessibility_include_dirs = [
   "include",
 ]
-
 ohos_executable("wukong") {
   configs = [ ":wukong_common_config" ]
   sources = [
@@ -136,4 +135,8 @@ ohos_executable("wukong") {
     "LOG_TAG=\"WuKong\"",
     "LOG_DOMAIN = 0xD003200",
   ]
+}
+} else {
+  group("wukong") {
+  }
 }

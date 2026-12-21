@@ -1,0 +1,114 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+if (!is_standard_system) {
+import("//build/lite/config/component/lite_component.gni")
+import("//test/ostest/wukong/wukong_lite/wukong_lite.gni")
+
+config("wukong_lite_common_config") {
+  cflags = [ "-D__OHOS__", "-Os", "-fno-rtti", "-fdata-sections", "-ffunction-sections", "-flto" ]
+  cflags_cc = [ "-fexceptions", "-std=c++17" ]
+}
+
+executable("wukong_lite") {
+  configs += [ ":wukong_lite_common_config" ]
+  sources = [
+    "./common/src/app_manager.cpp",
+    "./common/src/mem_monitor.cpp",
+    "./common/src/multimode_manager.cpp",
+    "./common/src/wukong_logger.cpp",
+    "./common/src/wukong_util.cpp",
+    "./input_factory/src/appswitch_input.cpp",
+    "./input_factory/src/hardkey_input.cpp",
+    "./input_factory/src/input_factory.cpp",
+    "./input_factory/src/power_input.cpp",
+    "./input_factory/src/swap_input.cpp",
+    "./input_factory/src/touch_input.cpp",
+    "./report/src/report.cpp",
+    "./report/src/statistics.cpp",
+    "./shell_command/src/wukong_main.cpp",
+    "./shell_command/src/wukong_shell_command.cpp",
+    "./test_flow/src/random_test_flow.cpp",
+    "./test_flow/src/test_flow.cpp",
+    "./test_flow/src/test_flow_factory.cpp",
+  ]
+
+  include_dirs = [
+    "./common/include",
+    "./input_factory/include",
+    "./report/include",
+    "./shell_command/include",
+    "./test_flow/include",
+    "//third_party/cJSON",
+  ]
+
+  deps = []
+
+  defines = [
+    "LOG_TAG=\"WuKong\"",
+    "LOG_DOMAIN = 0xD003200",
+  ]
+
+  if (wukong_enable_ability_lite) {
+    deps += [ "//foundation/ability/ability_lite/frameworks/ability_lite:aafwk_abilitykit_lite" ]
+    include_dirs += [
+      "//foundation/ability/ability_lite/interfaces/kits/ability_lite",
+      "//foundation/ability/ability_lite/interfaces/kits/want_lite",
+    ]
+    defines += [ "HAS_ABILITY_LITE" ]
+  }
+
+  if (wukong_enable_bundle_framework_lite) {
+    deps += [ "//foundation/bundlemanager/bundle_framework_lite/services/bundlemgr_lite:bundlems" ]
+    include_dirs += [
+      "//foundation/bundlemanager/bundle_framework_lite/interfaces/kits/bundle_lite",
+    ]
+    defines += [
+      "HAS_BUNDLE_FRAMEWORK_LITE",
+      "OHOS_APPEXECFWK_BMS_BUNDLEMANAGER",
+    ]
+    deps += [
+      "//base/security/permission_lite/services/pms:pms_target",
+      "//base/security/permission_lite/services/pms_base:pms_base",
+    ]
+  }
+
+  if (wukong_enable_ui_lite) {
+    deps += [
+      "//foundation/arkui/ui_lite:ui_lite",
+      "//foundation/graphic/graphic_utils_lite:utils_lite",
+    ]
+    include_dirs += [
+      "//foundation/arkui/ui_lite/interfaces/kits/common",
+      "//foundation/graphic/graphic_utils_lite/interfaces/kits",
+      "//foundation/graphic/graphic_utils_lite/interfaces/innerkits",
+    ]
+    defines += [ "HAS_ARKUI_UI_LITE" ]
+  }
+
+  if (wukong_enable_hilog_lite) {
+    deps += [ "//base/hiviewdfx/hilog_lite/frameworks/featured:hilog_shared" ]
+    include_dirs += [ "//base/hiviewdfx/hilog_lite/interfaces/native/innerkits/hilog" ]
+    defines += [ "HAS_HILOG_LITE" ]
+  }
+
+  deps += [ "//build/lite/config/component/cJSON:cjson_shared" ]
+
+  ldflags = [ "-Wl,--allow-shlib-undefined" ]
+
+  output_name = "wukong_lite"
+}
+} else {
+  group("wukong_lite") {
+  }
+}

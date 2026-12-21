@@ -150,10 +150,11 @@ void NormalScene::SubtractComponent(std::vector<std::shared_ptr<ComponentTree>> 
     std::vector<uint32_t> &indexList)
 {
     for (auto index : indexList) {
-        for (auto it = componentList.begin(); it != componentList.end(); it++) {
+        for (auto it = componentList.begin(); it != componentList.end();) {
             if ((*it)->GetIndex() == index) {
-                componentList.erase(it);
-                it--;
+                it = componentList.erase(it);
+            } else {
+                ++it;
             }
         }
     }

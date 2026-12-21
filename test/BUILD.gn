@@ -12,6 +12,7 @@
 
 import("//build/test.gni")
 
+if (is_standard_system) {
 config("module_private_config") {
   visibility = [ ":*" ]
   cflags = [ "-D__OHOS__" ]
@@ -116,4 +117,8 @@ ohos_unittest("wukong_ut") {
   ]
   subsystem_name = "ostest"
   part_name = "wukong"
+}
+} else {
+  group("unittest") {
+  }
 }
