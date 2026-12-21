@@ -448,8 +448,7 @@ void RandomTestFlow::RegisterTimer()
 {
     timerRunning_ = true;
     timeoutThread_ = std::thread([this]() {
-        const float maxTestTimeMinutes = 1440.0;
-        if (totalTime_ <= 0 || totalTime_ > maxTestTimeMinutes) {
+        if (totalTime_ <= 0) {
             ERROR_LOG_STR("invalid totalTime: %f", totalTime_);
             timerRunning_ = false;
             return;
