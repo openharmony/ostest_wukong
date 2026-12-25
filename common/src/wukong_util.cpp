@@ -679,7 +679,8 @@ ErrCode WuKongUtil::WukongScreenCap(std::string &screenStorePath, bool gCommandU
         auto cm = ComponentManager::GetInstance();
         auto auita = Accessibility::AccessibilityUITestAbility::GetInstance();
         auita->Disconnect();
-        std::string uitestCmd = "uitest dumpLayout -i -p " + curDir_ + "screenshot" + "/" + wukongts + ".json";
+        std::string uitestCmd =
+            "/system/bin/uitest dumpLayout -i -p " + curDir_ + "screenshot" + "/" + wukongts + ".json";
         std::string res = Common::runProcess(uitestCmd);
         DEBUG_LOG_STR("unitestCmd : %s", res.c_str());
         cm->Disconnect();
@@ -923,7 +924,7 @@ std::string WuKongUtil::GetBundlePid()
 {
     auto elementName = OHOS::AAFwk::AbilityManagerClient::GetInstance()->GetTopAbility();
     std::string curBundleName = elementName.GetBundleName();
-    std::string bufCmd = "pidof " + curBundleName;
+    std::string bufCmd = "/system/bin/pidof " + curBundleName;
     FILE* fp = nullptr;
     fp = popen(bufCmd.c_str(), "r");
     TRACK_LOG_STR("Run %s", bufCmd.c_str());
@@ -972,8 +973,7 @@ std::string WuKongUtil::GetDeviceType()
     if (this->deviceType_ != "") {
         return this->deviceType_;
     }
-    std::string cmd = "param get const.product.devicetype";
-    std::string deviceType = ExecuteCmd(cmd);
+    std::string deviceType = OHOS::system::GetParameter("const.product.devicetype", "");
     deviceType = std::regex_replace(deviceType, std::regex("\\s+"), "");
     return deviceType;
 }

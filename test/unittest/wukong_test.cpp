@@ -66,7 +66,7 @@ public:
  */
 HWTEST_F(WuKongTest, RandomTestCase, TestSize.Level0)
 {
-    std::string cmd = "wukong exec -T 1";
+    std::string cmd = "/system/bin/wukong exec -T 1";
     std::string result = "";
     bool flag = false;
     auto ret = ExecCmd(cmd, result);
@@ -87,7 +87,7 @@ HWTEST_F(WuKongTest, RandomTestCase, TestSize.Level0)
  */
 HWTEST_F(WuKongTest, WuKongFuncTest1, TestSize.Level1)
 {
-    std::string cmd = "wukong appinfo";
+    std::string cmd = "/system/bin/wukong appinfo";
     std::string result = "";
     auto ret = ExecCmd(cmd, result);
     EXPECT_EQ(ret, true);
@@ -229,7 +229,7 @@ HWTEST_F(WuKongTest, BlockRectFullCoverSkipTest, TestSize.Level0)
  */
 HWTEST_F(WuKongTest, BlockRectTouchDepTest, TestSize.Level1)
 {
-    std::string cmd = "wukong exec -X 100,200,300,400 -T 1";
+    std::string cmd = "/system/bin/wukong exec -X 100,200,300,400 -T 1";
     std::string result = "";
     auto ret = ExecCmd(cmd, result);
     EXPECT_EQ(ret, true);

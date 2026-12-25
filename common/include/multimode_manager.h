@@ -34,15 +34,15 @@ const int DEFAULT_SWIPE_MOVE_LENGTH = 200;
 const int SWIPE_PAUSE_TIME = 20;
 const int PORT = 4607;
 
-const std::string THREE_FOLDED = "hidumper -s " + std::to_string(PORT) + " -a -secondary,f";
-const std::string THREE_HALF_FOLDED = "hidumper -s " + std::to_string(PORT) + " -a -secondary,m";
-const std::string THREE_EXPANDED = "hidumper -s " + std::to_string(PORT) + " -a -secondary,g";
-const std::string DOUBLE_FOLDED = "hidumper -s " + std::to_string(PORT) + " -a -supertrans,3";
-const std::string DOUBLE_HALF_FOLDED = "hidumper -s " + std::to_string(PORT) + " -a -supertrans,2";
-const std::string DOUBLE_EXPANDED = "hidumper -s " + std::to_string(PORT) + " -a -supertrans,1";
-const std::string COMMON_FOLDED = "hidumper -s " + std::to_string(PORT) + " -a -p";
-const std::string COMMON_HALF_FOLDED = "hidumper -s " + std::to_string(PORT) + " -a -z";
-const std::string COMMON_EXPANDED = "hidumper -s " + std::to_string(PORT) + " -a -y";
+const std::string THREE_FOLDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -secondary,f";
+const std::string THREE_HALF_FOLDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -secondary,m";
+const std::string THREE_EXPANDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -secondary,g";
+const std::string DOUBLE_FOLDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -supertrans,3";
+const std::string DOUBLE_HALF_FOLDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -supertrans,2";
+const std::string DOUBLE_EXPANDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -supertrans,1";
+const std::string COMMON_FOLDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -p";
+const std::string COMMON_HALF_FOLDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -z";
+const std::string COMMON_EXPANDED = "/system/bin/hidumper -s " + std::to_string(PORT) + " -a -y";
 
 class MultimodeManager : public DelayedSingleton<MultimodeManager> {
 public:

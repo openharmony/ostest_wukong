@@ -174,9 +174,10 @@ ErrCode MultimodeManager::KnuckleSimulate(int px1, int py1, int interval)
     if (WuKongUtil::GetInstance()->GetDeviceType() == "2in1" || WuKongUtil::GetInstance()->GetDeviceType() == "PC") {
         INFO_LOG("single finger knuckle not supported.");
     } else {
-        WuKongUtil::GetInstance()->ExecuteCmd("uinput -T -k -s " + WuKongUtil::GetInstance()->GetPositionStr(px1, py1) +
-                                              " " + WuKongUtil::GetInstance()->GetPositionStr(px1, py1) + " " +
-                                              std::to_string(interval));
+        WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -T -k -s " +
+                                                WuKongUtil::GetInstance()->GetPositionStr(px1, py1) + " " +
+                                                WuKongUtil::GetInstance()->GetPositionStr(px1, py1) + " " +
+                                                std::to_string(interval));
     }
     return OHOS::ERR_OK;
 }
@@ -187,8 +188,9 @@ ErrCode MultimodeManager::DoubleKnuckleSimulate(int px1, int py1, int px2, int p
     if (WuKongUtil::GetInstance()->GetDeviceType() == "2in1" || WuKongUtil::GetInstance()->GetDeviceType() == "PC") {
         INFO_LOG("double finger knuckle not supported.");
     } else {
-        WuKongUtil::GetInstance()->ExecuteCmd("uinput -T -k -d " + WuKongUtil::GetInstance()->GetPositionStr(px1, py1) +
-                                              " " + WuKongUtil::GetInstance()->GetPositionStr(px2, py2) + " " +
+        WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -T -k -d " +
+                                              WuKongUtil::GetInstance()->GetPositionStr(px1, py1) + " " +
+                                              WuKongUtil::GetInstance()->GetPositionStr(px2, py2) + " " +
                                               std::to_string(interval));
     }
     return OHOS::ERR_OK;
@@ -228,9 +230,8 @@ ErrCode MultimodeManager::PinchSimulate(
     INFO_LOG_STR("the first finger from %s to %s", fromPos1.c_str(), toPos1.c_str());
     INFO_LOG_STR("the second finger from %s to %s", fromPos2.c_str(), toPos2.c_str());
     INFO_LOG_STR("pinch time : %d(ms).", totalTimeMs);
-
-    WuKongUtil::GetInstance()->ExecuteCmd("uinput -T -m " + fromPos1 + " " + toPos1 + " " + fromPos2 + " " + toPos2 +
-                                          " -k 0 " + std::to_string(totalTimeMs));
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -T -m " + fromPos1 + " " + toPos1 + " " +
+                                          fromPos2 + " " + toPos2 + " -k 0 " + std::to_string(totalTimeMs));
     return OHOS::ERR_OK;
 }
 
@@ -321,7 +322,7 @@ ErrCode MultimodeManager::MouseActionSimulate(
     int buttonId, char mouseAction, std::string position1, std::string position2, int number)
 {
     std::string actionStr(1, mouseAction);
-    std::string inputCommand = "uinput -M -" + actionStr + " ";
+    std::string inputCommand = "/system/bin/uinput -M -" + actionStr + " ";
     switch (mouseAction) {
         case 'c':
             INFO_LOG_STR("mouse click, buttonId = %d", buttonId);
@@ -362,8 +363,8 @@ ErrCode MultimodeManager::WatchSwipeSimulate(std::string position1, std::string 
 ErrCode MultimodeManager::DoublePowerKeySimulate()
 {
     INFO_LOG("Double Press Power Key");
-    WuKongUtil::GetInstance()->ExecuteCmd("uinput -K -d " + std::to_string(MMI::KeyEvent::KEYCODE_POWER) + " -u " +
-                                          std::to_string(MMI::KeyEvent::KEYCODE_POWER) + " -d " +
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -K -d " + std::to_string(MMI::KeyEvent::KEYCODE_POWER) +
+                                          " -u " + std::to_string(MMI::KeyEvent::KEYCODE_POWER) + " -d " +
                                           std::to_string(MMI::KeyEvent::KEYCODE_POWER) + " -u " +
                                           std::to_string(MMI::KeyEvent::KEYCODE_POWER));
     return OHOS::ERR_OK;
@@ -372,15 +373,16 @@ ErrCode MultimodeManager::DoublePowerKeySimulate()
 ErrCode MultimodeManager::PowerKeySimulate()
 {
     INFO_LOG("press Power Key");
-    WuKongUtil::GetInstance()->ExecuteCmd("uinput -K -d " + std::to_string(MMI::KeyEvent::KEYCODE_POWER) + " -u " +
-                                          std::to_string(MMI::KeyEvent::KEYCODE_POWER));
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -K -d " + std::to_string(MMI::KeyEvent::KEYCODE_POWER) +
+                                          " -u " + std::to_string(MMI::KeyEvent::KEYCODE_POWER));
     return OHOS::ERR_OK;
 }
 
 ErrCode MultimodeManager::LongPressKeySimulate(int keyCode, int pressTime)
 {
     INFO_LOG_STR("start press key for long time, keyCode = %d.", keyCode);
-    WuKongUtil::GetInstance()->ExecuteCmd("uinput -K -l " + std::to_string(keyCode) + " " + std::to_string(pressTime));
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -K -l " + std::to_string(keyCode) +
+                                          " " + std::to_string(pressTime));
     return OHOS::ERR_OK;
 }
 
@@ -435,7 +437,8 @@ ErrCode MultimodeManager::LongTouchSimulate(int x, int y, int totalTimeMs)
 {
     INFO_LOG_STR("long touch (%d, %d) %dms", x, y, totalTimeMs);
     std::string pos = WuKongUtil::GetInstance()->GetPositionStr(x, y);
-    WuKongUtil::GetInstance()->ExecuteCmd("uinput -T -d " + pos + " -i " + std::to_string(totalTimeMs) + " -u " + pos);
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -T -d " + pos + " -i " +
+                                          std::to_string(totalTimeMs) + " -u " + pos);
     return OHOS::ERR_OK;
 }
 
@@ -443,21 +446,21 @@ ErrCode MultimodeManager::TouchSimulate(int x, int y, int totalTimeMs)
 {
     INFO_LOG_STR("touch (%d, %d).", x, y);
     std::string pos = WuKongUtil::GetInstance()->GetPositionStr(x, y);
-    WuKongUtil::GetInstance()->ExecuteCmd("uinput -T -c " + pos + " " + std::to_string(totalTimeMs));
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/uinput -T -c " + pos + " " + std::to_string(totalTimeMs));
     return OHOS::ERR_OK;
 }
 
 ErrCode MultimodeManager::PowerSuspendSimulate()
 {
     INFO_LOG("Power Suspend Simulate");
-    WuKongUtil::GetInstance()->ExecuteCmd("power-shell suspend");
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/power-shell suspend");
     return OHOS::ERR_OK;
 }
 
 ErrCode MultimodeManager::PowerWakeupSimulate()
 {
     INFO_LOG("Power Wakeup Simulate");
-    WuKongUtil::GetInstance()->ExecuteCmd("power-shell wakeup");
+    WuKongUtil::GetInstance()->ExecuteCmd("/system/bin/power-shell wakeup");
     return OHOS::ERR_OK;
 }
 
@@ -470,15 +473,15 @@ ErrCode MultimodeManager::FloatOrSplitSimulate(std::string srcPosition, std::str
 ErrCode MultimodeManager::TouchMoveSimulate(
     std::string srcPosition, std::string dstPosition, int keepTime, int smoothTime)
 {
-    std::string inputCommand = "uinput -T -m " + srcPosition + " " + dstPosition + " -k " + std::to_string(keepTime) +
-                               " " + std::to_string(smoothTime);
+    std::string inputCommand = "/system/bin/uinput -T -m " + srcPosition + " " + dstPosition +
+                             " -k " + std::to_string(keepTime) + " " + std::to_string(smoothTime);
     WuKongUtil::GetInstance()->ExecuteCmd(inputCommand);
     return OHOS::ERR_OK;
 }
 
 ErrCode MultimodeManager::KeyCombinationSimulate(std::vector<int> keyCodes)
 {
-    std::string inputCommand = "uinput -K";
+    std::string inputCommand = "/system/bin/uinput -K";
 
     for (int keyCode : keyCodes) {
         inputCommand += " -d ";
