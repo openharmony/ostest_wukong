@@ -41,7 +41,7 @@ ErrCode MultimodeManager::TouchSimulate(int x, int y, int totalTimeMs)
 {
     DEBUG_LOG_STR("touch (%d, %d).", x, y);
     std::string pos = WuKongUtil::GetInstance().GetPositionStr(x, y);
-    std::string cmd = "uinput -T -c " + pos;
+    std::string cmd = "/bin/uinput -T -c " + pos;
     std::string output;
     int ret = WuKongUtil::GetInstance().ExecCmd(cmd, &output);
     if (!output.empty() && output.back() == '\n') {
@@ -57,7 +57,7 @@ ErrCode MultimodeManager::SwipeSimulate(int srcX, int srcY, int dstX, int dstY, 
     DEBUG_LOG_STR("swipe (%d,%d)->(%d,%d)", srcX, srcY, dstX, dstY);
     std::string srcPos = WuKongUtil::GetInstance().GetPositionStr(srcX, srcY);
     std::string dstPos = WuKongUtil::GetInstance().GetPositionStr(dstX, dstY);
-    std::string cmd = "uinput -T -m " + srcPos + " " + dstPos;
+    std::string cmd = "/bin/uinput -T -m " + srcPos + " " + dstPos;
     std::string output;
     int ret = WuKongUtil::GetInstance().ExecCmd(cmd, &output);
     if (!output.empty() && output.back() == '\n') {
@@ -71,7 +71,7 @@ ErrCode MultimodeManager::SwipeSimulate(int srcX, int srcY, int dstX, int dstY, 
 ErrCode MultimodeManager::KeyInput(int keyCode, const std::string &eventType)
 {
     DEBUG_LOG_STR("key %d", keyCode);
-    std::string cmd = "uinput -K -d " + std::to_string(keyCode)
+    std::string cmd = "/bin/uinput -K -d " + std::to_string(keyCode)
                       + " -u " + std::to_string(keyCode);
     std::string output;
     int ret = WuKongUtil::GetInstance().ExecCmd(cmd, &output);

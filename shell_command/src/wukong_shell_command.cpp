@@ -39,7 +39,7 @@ const std::string WUKONG_TOOL_NAME = "wukong";
 
 const std::string WUKONG_TOOL_VERSION = "version: 3.2.0.0\n";
 
-const std::string ACE_ENABLE = "param set persist.ace.testmode.enabled 1";
+const std::string ACE_ENABLE = "/system/bin/param set persist.ace.testmode.enabled 1";
 
 const std::string WUKONG_HELP_MSG =
     "usage: wukong <command> [<arguments>]\n"

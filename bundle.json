@@ -44,7 +44,11 @@
         "c_utils",
         "cJSON",
         "window_manager",
-        "libpng"
+        "libpng",
+        "ability_lite",
+        "bundle_framework_lite",
+        "hilog_lite",
+        "ui_lite"
       ]
     },
     "build": {

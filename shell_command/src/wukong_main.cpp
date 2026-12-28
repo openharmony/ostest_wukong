@@ -94,7 +94,7 @@ static bool IsRunning(NamedSemaphore& sem)
     TRACK_LOG_STR("Semaphore Is Open: (%d)", value);
     if (value <= 0) {
         FILE* fp = nullptr;
-        fp = popen("pidof wukong", "r");
+        fp = popen("/system/bin/pidof wukong", "r");
         TRACK_LOG("Run pidof wukong");
         if (fp == nullptr) {
             ERROR_LOG("popen function failed");

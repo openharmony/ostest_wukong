@@ -17,6 +17,7 @@
 #include <random>
 #include <algorithm>
 #include <iostream>
+#include <sstream>
 
 #include "collapse_input.h"
 #include "input_action.h"
@@ -39,9 +40,21 @@ CollapseInput::~CollapseInput()
 ErrCode CollapseInput::RandomInput()
 {
     ErrCode result = OHOS::ERR_OK;
-    std::string command = "hidumper -s 4607 -a '-a' | grep FoldStatus | awk '{print $2}'";
+    std::string command = "/system/bin/hidumper -s 4607 -a '-a'";
     // 先获取当前状态
-    std::string currentStatus = WuKongUtil::GetInstance()->ExecuteCmd(command);
+    std::string dumpInfo = WuKongUtil::GetInstance()->runProcess(command);
+    std::string currentStatus;
+    std::istringstream dumpStream(dumpInfo);
+    std::string line;
+    while (std::getline(dumpStream, line)) {
+        if (line.find("FoldStatus") == std::string::npos) {
+            continue;
+        }
+        std::istringstream lineStream(line);
+        std::string key;
+        lineStream >> key >> currentStatus;
+        break;
+    }
     if (currentStatus == StatusToDesc.at(CollapseStatus::C_UNKNOWN)) {
         ERROR_LOG("Only foldable products support this command.");
         return OHOS::ERR_OK;
